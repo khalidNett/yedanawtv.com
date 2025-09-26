@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yedanaw - Book Store</title>
+<meta name="description" content="Explore Book PDFs." />
+
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#10b981;
+  --muted:#94a3b8;
+  --white:#e6eef8;
+  --gap:18px;
+  --max-width:1100px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(180deg,#071025 0%, #071430 100%);
+  color:var(--white);
+}
+.wrap{width:100%;max-width:var(--max-width);margin:0 auto;padding:16px;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;background:linear-gradient(135deg,#10b981,#047857);border-radius:14px;display:grid;place-items:center;font-weight:700;color:#e6eef8;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,0.45);}
+.logo-text{display:flex; flex-direction:column; margin-left:0; text-align:left;} 
+.logo-text .main { font-weight:800; font-size:17px; } 
+.logo-text .sub { font-size:13px; color:var(--muted); }
+
+/* Buttons */
+.btn, .btn-view {
+  display:inline-flex;align-items:center;background:linear-gradient(90deg,#f59e0b,#ffb84d);
+  color:#071226;padding:10px 14px;margin-left:9px; border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(245,158,11,0.15);transition: all 0.3s ease;
+}
+.btn-animated{animation:pulse 2s infinite;}
+.btn-view{background: linear-gradient(90deg,#10b981,#047857); color:#fff; font-weight:700; padding:8px 12px; border-radius:8px; text-align:center; display:inline-block; font-size:14px;}
+@keyframes pulse{0%,100%{transform: scale(1);opacity:1;}50%{transform: scale(1.05);opacity:0.8;}}
+
+/* Ultra hover effects */
+.btn:hover, .btn-animated:hover, .btn-view:hover {
+  transform: scale(1.1) rotateZ(-2deg);
+  box-shadow: 0 12px 30px rgba(245,158,11,0.5), 0 0 20px rgba(255,184,77,0.5);
+  filter: brightness(1.2);
+}
+
+/* PDF tiles */
+.pdf-tile{
+  border-radius:10px; overflow:hidden; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px;
+  transition: all 0.3s ease;
+}
+.pdf-tile img{width:100px; height:auto; margin-bottom:10px; transition: all 0.3s ease;}
+.pdf-tile .title{margin-top:10px; font-size:15px; color:#fff; text-align:center; transition: all 0.3s ease;}
+.pdf-tile:hover{
+  transform: scale(1.05) rotateY(5deg) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  z-index:2;
+}
+.pdf-tile:hover img{
+  transform: scale(1.15) rotateZ(2deg);
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)) brightness(1.1);
+}
+.pdf-tile:hover .title{
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+}
+.pdf-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+
+/* Hero */
+.hero{margin-bottom:18px; display:flex; gap:16px; align-items:center; background:linear-gradient(135deg,#00f2fe,#4facfe); padding:16px; border-radius:14px; color:black; transition: all 0.3s;}
+.hero:hover{transform: scale(1.02) rotateZ(1deg); box-shadow: 0 15px 30px rgba(0,255,255,0.3);}
+.hero h1{margin:0;font-size:25px;}
+.hero p{margin:8px 0 0;color:purple;font-size:15px;} 
+
+/* Footer logos */
+.footer-channels{display:flex; gap:17px; justify-content:center; margin-bottom:200px;}
+.footer-channels a img{width:50px;height:50px;border-radius:50%;transition: all 0.3s;}
+.footer-channels a img:hover{transform: scale(1.2) rotate(-5deg); box-shadow: 0 8px 30px rgba(255,255,255,0.7);}
+footer{margin-bottom:30px;color:#fff; background:#071226; font-size:12px; text-align:center; padding:10px;}
+/* Footer logos centered */
+.footer-channels {
+  display: flex;
+  justify-content: center; /* centers logos horizontally */
+  align-items: center;     /* aligns vertically if needed */
+  gap: 30px;               /* space between logos */
+  margin-bottom: 30px;     /* distance from bottom */
+  flex-wrap: wrap;         /* wrap on small screens */
+}
+
+.footer-channels a img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.footer-channels a img:hover {
+  transform: scale(1.2) rotate(-5deg);
+  box-shadow: 0 8px 30px rgba(255,255,255,0.7);
+}
+}
+.live-time{font-weight:700; color:var(--accent); font-size:14px; margin:4px;}
+.copyright-box{background:green; padding:12px 18px; border-radius:12px; color:white; font-size:13px; margin-top:25px;}
+
+/* ===== Fully Responsive ===== */
+@media (max-width: 900px) {
+  .pdf-grid { grid-template-columns: repeat(2, 1fr); gap:14px; } /* 2 per row on tablets */
+  header { flex-direction: column; align-items: flex-start; gap:12px; }
+  .logo-text { text-align: left; }
+  .hero { flex-direction: column; text-align: center; gap:12px; }
+  .btn, .btn-view { margin-left: 0; width: 100%; justify-content: center; }
+  .footer-channels { flex-direction: column; margin-top:50px; margin-bottom:80px; }
+  .footer-channel { flex-direction: row; align-items: center; gap:12px; }
+  .footer-channel img { width:60px; height:60px; }
+  .live-time { font-size:12px; }
+}
+
+@media (max-width: 500px) {
+  .pdf-grid { grid-template-columns: repeat(2, 1fr); gap:10px; } /* 2 per row on phones */
+  .pdf-tile img { width:80px; }
+  .hero h1 { font-size:20px; }
+  .hero p { font-size:13px; }
+  .btn, .btn-view { font-size:12px; padding:8px; }
+  .logo { width:48px; height:48px; font-size:24px; }
+  .logo-text .main { font-size:15px; }
+  .logo-text .sub { font-size:11px; }
+  .footer-channels { gap:16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="logo">📚</div>
+        <div class="logo-text">
+          <div class="main">Yedanaw</div>
+          <div class="sub">Book Store.</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <div id="liveTime" class="live-time"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-animated" href="https://youtube.com/@khalidel-behjan?si=Xpm4oh18a2DIHX64" target="_blank">▶ Subscribe</a>
+          <a class="btn btn-animated" href="https://t.me/YedanawTv" target="_blank">➣ Telegram</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+      <div class="left">
+          <h1>Essential Offline Book — PDFs</h1>
+          <p>Click and read any PDFs.</p>
+      </div>
+  </div>
+
+  <div class="pdf-grid" id="pdfs"></div>
+
+  <footer>
+    <div class="footer-channels">
+      <div class="footer-channel">
+        <a href="https://youtube.com/@khalidelbehjan2?si=ox3vJpEumCVnCm66" target="_blank">
+          <img src="Tenzil.png" alt="Tenzil">
+        </a>
+        <div><b>Tenzil</b></div>
+      </div>
+      <div class="footer-channel">
+        <a href="https://youtube.com/@khalidel-behjan?si=W3B4JCuFGoHaBofi" target="_blank">
+          <img src="yedanaw.png" alt="Yedanaw tv">
+        </a>
+        <div><b>Yedanaw tv</b></div>
+      </div>
+      <div class="footer-channel">
+        <a href="https://youtube.com/@khalidelbehjan?si=1wleWqWP8TzYSFsV" target="_blank">
+          <img src="life.png" alt="Life lesson">
+        </a>
+        <div><b>Life Lesson - ከህይወት ገፅ</b></div>
+      </div>
+    </div>
+    <div class="copyright-box">
+      © <span id="year"></span> Yedanaw Television 📺
+    </div>
+  </footer>
+</div>
+
+<script>
+// PDFs list
+const PDF_LINKS = [
+  {url:"https://drive.google.com/file/d/1Iy_jlGtehi0wIGUHjZkuP8ELa8C-EDtb/view?usp=drivesdk", title:"መሻኢኹል ሀበሻ"},
+  {url:"https://drive.google.com/file/d/1Hst8CGFvFcWbUVpElNgGKb4fUQt0OZZV/view?usp=drivesdk", title:"ራምሳ ኪታብ"},
+  {url:"https://drive.google.com/file/d/1ISXziNDlvCW_8d75q5SzMgEDFk-N26Th/view?usp=drivesdk", title:"ራምሳ"},
+  {url:"https://drive.google.com/file/d/1H_Kh2S38W04anhXungGzxGZWIo9QwtGK/view?usp=drivesdk", title:"ኢልሙል ሀል"},
+  {url:"https://drive.google.com/file/d/1Iitx9_r-zhoOQBSEB-pv8IXFsj2OOZrN/view?usp=drivesdk", title:"مقدمة أبي الليث"},
+  {url:"https://drive.google.com/file/d/1HjyaucPZvNMpuQXfKJ9xt63rwt2IIKJJ/view?usp=drivesdk", title:"የመንዙማ ደብተር"},
+  {url:"https://drive.google.com/file/d/1HyuUTfjuxStEQ3jPTlMSsx_Hgkd5mNiK/view?usp=drivesdk", title:"ሰማኒያ"},
+  {url:"https://drive.google.com/file/d/1IPqfA-GMTcsg5vMcYMQXANoEKNn5nWqk/view?usp=drivesdk", title:"አሪሳላቱ ሙንጂዳ"},
+  {url:"https://drive.google.com/file/d/1I0eMDS8lSCNoCUlKaqhk823uvP3pVeqQ/view?usp=drivesdk", title:"ሸህ ሚስባህ (ዳና)-ነቢ ዘይኔ (1)"},
+  {url:"https://drive.google.com/file/d/1ICFWg2TTOMep-ACbGoEb1Nk2ux7izLP6/view?usp=drivesdk", title:"عقيدة العوام"},
+  {url:"https://docs.google.com/document/d/1dXGh7D7ACGZZsRmS8UhOXyGAwk6O6PtA/edit?usp=drivesdk&ouid=113365411380868813733&rtpof=true&sd=true", title:"አሪስቶትል ማን ነው?"},
+  {url:"https://drive.google.com/file/d/17D-OLKses4i08MVeiifph0KlVR9ZZIc9/view?usp=drivesdk", title:"ለዉጥ - በድሩ ሁሴን"},
+  {url:"https://drive.google.com/file/d/1d3hkEDiAyQMw-_Ds12yBu8PYGNvifDuM/view?usp=drivesdk", title:"ለሞባይል ጥገና & ክፍሎች መምሪያ"},
+  {url:"https://drive.google.com/file/d/1wH7yQoKrA3HSDbb85A7i3uPmdsYRkpX2/view?usp=drivesdk", title:"ሱፊዝም"},
+  {url:"https://drive.google.com/file/d/1_rDuGXfkjz0hptEw3biOhVDt54ZttdX6/view?usp=drivesdk", title:"ዲሽ አተካከል ለጀማሪዎች & ተካኑ ቴክኒሽያን"},
+  {url:"https://drive.google.com/file/d/1_p04u8_3328E-I-R43bgH6irowq3e-hs/view?usp=drivesdk", title:"ጀነራል ሳይኮሎጂ መጽሐፍ"}
+];
+
+const pdfContainer = document.getElementById('pdfs');
+PDF_LINKS.forEach(pdf=>{
+  const wrap = document.createElement('div');
+  wrap.className='pdf-tile';
+
+  const img = document.createElement('img');
+  img.src='https://cdn-icons-png.flaticon.com/512/337/337946.png';
+  img.alt='PDF';
+  wrap.appendChild(img);
+
+  const btn = document.createElement('a');
+  btn.href = pdf.url;
+  btn.target="_blank";
+  btn.className='btn-view';
+  btn.textContent='▶ View PDF';
+  wrap.appendChild(btn);
+
+  const title = document.createElement('div');
+  title.className='title';
+  title.textContent = pdf.title;
+  wrap.appendChild(title);
+
+  pdfContainer.appendChild(wrap);
+});
+
+// Live time
+function updateTime(){
+  const now = new Date();
+  document.getElementById('liveTime').textContent = now.toLocaleDateString() + ' | ' + now.toLocaleTimeString();
+}
+updateTime();
+setInterval(updateTime,1000);
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

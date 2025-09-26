@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Yedanaw Kitab Studio</title>
+<meta name="description" content="Explore kitab recitation on YouTube." />
+
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#10b981;
+  --accent2:#f59e0b;
+  --muted:#94a3b8;
+  --white:#e6eef8;
+  --gap:18px;
+  --max-width:1200px;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(180deg,#071025 0%, #071430 100%);
+  color:var(--white);
+}
+.wrap{width:100%;max-width:var(--max-width);margin:3px auto;padding:17px;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;background:linear-gradient(135deg,#10b981,#047857);border-radius:14px;display:grid;place-items:center;font-weight:700;color:#e6eef8;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,0.45);}
+.logo-text{display:flex; flex-direction:column; margin-right:7px; text-align:left;} 
+.logo-text .main { font-weight:800; font-size:16px; } 
+.logo-text .sub { font-size:12px; color:var(--muted); }
+.btn{display:inline-flex;align-items:center;background:linear-gradient(90deg,#f59e0b,#ffb84d);color:#071226;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(245,158,11,0.15);transition:0.2s;}
+.btn:hover{opacity:0.9;}
+.btn-animated{animation:pulse 2s infinite;}
+.btn-watch{display:inline-block; margin-top:10px; padding:10px 18px; background:linear-gradient(90deg,#10b981,#3b82f6); color:#fff; text-decoration:none; border-radius:8px; font-weight:700; transition:0.3s;}
+.btn-watch:hover{background:linear-gradient(90deg,#3b82f6,#9333ea);}
+@keyframes pulse{0%,100%{transform: scale(1);opacity:1;}50%{transform: scale(1.05);opacity:0.8;}}
+.audio-grid{display:grid; grid-template-columns:1fr; gap:18px;}
+@media(min-width:600px){.audio-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:900px){.audio-grid{grid-template-columns:1fr 1fr 1fr;}}
+.audio-tile{border-radius:10px; background:linear-gradient(145deg,#1e293b,#0f1724); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; transition: transform 0.3s, box-shadow 0.3s; cursor:pointer;}
+.audio-tile:hover{transform: translateY(-5px); box-shadow: 0 10px 25px rgba(16,185,129,0.5);}
+.audio-tile img{width:100%; border-radius:10px;}
+.audio-tile .btn-download{margin-top:6px; display:inline-block; padding:8px 14px; background:linear-gradient(90deg,#3b82f6,#9333ea); color:#fff; text-decoration:none; border-radius:8px; font-weight:700; transition:0.3s;}
+.audio-tile .btn-download:hover{background:linear-gradient(90deg,#10b981,#3b82f6);}
+.hero{margin-bottom:18px; display:flex; gap:16px; align-items:center; background:linear-gradient(135deg,#00f2fe,#4facfe); padding:16px; border-radius:14px;}
+.hero h1{margin:0;font-size:22px;color:green;}
+.hero p{margin:8px 0 0;color:black;font-size:14px;} 
+
+footer{
+  margin-top:100px;
+  background: rgba(15, 23, 36, 0.95);
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align:center;
+  color: var(--white);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  color: var(--muted);
+}
+.footer-bottom a{
+  color: #10b981;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.2s;
+}
+.footer-bottom a:hover{
+  text-decoration:underline;
+  color: #3b82f6;
+}
+
+.live-time{font-weight:700; color:var(--accent); font-size:14px; margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="logo">🎧</div>
+        <div class="logo-text">
+          <div class="main">Yedanaw</div>
+          <div class="sub">Kitab Audio</div>
+        </div>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <div id="liveTime" class="live-time"></div>
+        <div style="display:flex; gap:12px;">
+          <a class="btn btn-animated" href="https://youtube.com/@khalidel-behjan?si=Xpm4oh18a2DIHX64" target="_blank">▶ Subscribe</a>
+          <a class="btn btn-animated" href="https://t.me/Yedanwkitab" target="_blank">➣ Telegram</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+      <div class="left">
+          <h1>Kitab Audio – Studio</h1>
+          <p>Click the thumbnail or button to learn fiqih & other Kitab on YouTube.</p>
+      </div>
+  </div>
+
+  <!-- Video grid -->
+  <h2 style="color:#10b981; text-align:center; margin-bottom:20px;">Videos & Playlists</h2>
+  <div class="audio-grid" id="videos"></div>
+
+  <!-- Offline Audio Section -->
+  <h2 style="text-align:center; color:#10b981; margin-top:30px;">
+    የሰፊናን ሙሉ ደርስ ያለ ኢንተርነት አውርደው ይቅሩ 👇
+  </h2>
+  <div class="audio-grid" id="offlineAudios" style="margin-top:20px;"></div>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Yedanaw Television. All Rights Reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Video grid
+const VIDEO_LINKS = [
+  {yt:"https://youtube.com/playlist?list=PLFXPOHW3oLjSoAsLB_bAQfgLeRqIxcNFs", isPlaylist:true, thumb:"playlist1.jpg"},
+  {yt:"https://youtube.com/playlist?list=PLFXPOHW3oLjQIK1DJh1_Cct3fP_A7xIBt", isPlaylist:true, thumb:"playlist2.jpg"},
+  {yt:"https://youtube.com/playlist?list=PLA1DeRfXPC2HDiU9mHHH46qrttS7-m8KT", isPlaylist:true, thumb:"playlist3.jpg"},
+  {yt:"https://youtu.be/3QqbpjRFQa8?si=5M4V2_NzuMDx3DiT", isPlaylist:false, thumb:"https://img.youtube.com/vi/3QqbpjRFQa8/hqdefault.jpg"}
+];
+
+const videoContainer = document.getElementById('videos');
+VIDEO_LINKS.forEach(video=>{
+  const tile = document.createElement('div');
+  tile.className='audio-tile';
+
+  const thumbLink = document.createElement('a');
+  thumbLink.href = video.yt;
+  thumbLink.target="_blank";
+
+  const img = document.createElement('img');
+  img.src = video.thumb;
+  img.alt = "Video";
+  thumbLink.appendChild(img);
+  tile.appendChild(thumbLink);
+
+  const watchBtn = document.createElement('a');
+  watchBtn.href = video.yt;
+  watchBtn.target="_blank";
+  watchBtn.className = "btn-watch";
+  watchBtn.textContent = video.isPlaylist ? "Watch Playlist" : "Watch on YouTube";
+  tile.appendChild(watchBtn);
+
+  videoContainer.appendChild(tile);
+});
+
+// Offline audios
+const offlineAudioList = [
+  {name:"Sefinetu Neja 1", url:"https://drive.google.com/uc?export=download&id=11CShSdcb811yTR4W_qFyee7HQRAcpIye"},
+  {name:"Sefinetu Neja 2", url:"https://drive.google.com/uc?export=download&id=11gxGLnYIk9bRjLbJSYiojq2AEAJPwLaM"},
+  {name:"Sefinetu Neja 3", url:"https://drive.google.com/uc?export=download&id=11IAppUQXegMtxlmtXS5yX1qgZv3X4FaK"},
+  {name:"Sefinetu Neja 4", url:"https://drive.google.com/uc?export=download&id=11M9FLPYXlbdkm2s9Ev7YrQP38tq584Xa"},
+  {name:"Sefinetu Neja 5", url:"https://drive.google.com/uc?export=download&id=11Q5Aqq4YsA7F3OcWNleQZn_2AplFcdfJ"},
+  {name:"Sefinetu Neja 6", url:"https://drive.google.com/uc?export=download&id=11Tmf-UbW5Qw21nZlBSKFzdrbmZZYomAE"},
+  {name:"Sefinetu Neja 7", url:"https://drive.google.com/uc?export=download&id=11be0Pd431dmCS6zQGTpou_GkyX_I1Z5-"},
+  {name:"Sefinetu Neja 8", url:"https://drive.google.com/uc?export=download&id=11dVsgdbxK8wkiHMvmDfB1wVD1GYDzBPr"},
+  {name:"Sefinetusolat 1", url:"https://drive.google.com/uc?export=download&id=10iRrj0sVs7QiHdcAUycFB0VmUrsm1FqG"},
+  {name:"Sefinetusolat 2", url:"https://drive.google.com/uc?export=download&id=122DMPMGyMjHjoHMzbWF6HY-KiXWN1uVg"},
+  {name:"Sefinetusolat 3", url:"https://drive.google.com/uc?export=download&id=10tw2G78tZlHs2GPYaMSPT9OjY2FlInBh"},
+  {name:"Sefinetusolat 4", url:"https://drive.google.com/uc?export=download&id=115SZHLoWxASf7iRz7y6e4Qpf_01ntNFR"},
+  {name:"Sefinetusolat 5", url:"https://drive.google.com/uc?export=download&id=119JO2dD3RnL7i8J0DC_DDzsJTfAYNhHm"}
+];
+
+const offlineContainer = document.getElementById('offlineAudios');
+offlineAudioList.forEach(audio => {
+  const tile = document.createElement('div');
+  tile.className = 'audio-tile';
+
+  const player = document.createElement('audio');
+  player.controls = true;
+  player.src = audio.url;
+  tile.appendChild(player);
+
+  const title = document.createElement('div');
+  title.textContent = audio.name;
+  title.style.marginTop = "8px";
+  title.style.fontWeight = "700";
+  tile.appendChild(title);
+
+  const downloadBtn = document.createElement('a');
+  downloadBtn.href = audio.url;
+  downloadBtn.download = audio.name + ".mp3";
+  downloadBtn.textContent = "⬇ Download";
+  downloadBtn.className = "btn-download";
+  tile.appendChild(downloadBtn);
+
+  offlineContainer.appendChild(tile);
+});
+
+// Live time
+function updateTime(){
+  const now = new Date();
+  document.getElementById('liveTime').textContent = now.toLocaleDateString() + ' | ' + now.toLocaleTimeString();
+}
+updateTime();
+setInterval(updateTime,1000);
+
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
